@@ -40,6 +40,9 @@ h3 {
     background-color: #76c7ad;
     text-transform: uppercase;
     border-radius: 10rem;
+    width: 10px !important;
+    font-size: 1.4rem;
+    font-weight: 700;
 }
 .list {
   background-color: #5a3e2b;
@@ -72,4 +75,10 @@ input[type="checkbox"] {
   height: 150px;
   color: #5a3e2b;
   padding-top: 50px;
+}
+.form-check-input{
+  width:2px;
+}
+.row{
+  --bs-gutter-x: 0rem !important;
 }

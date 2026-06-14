@@ -7,7 +7,7 @@ export default function Task() {
   const [select, setselect] = useState(1)
   const numItems = data.length
   const numPacked = data.filter((item) => item.completed).length
-  const percentage = numItems > 0 ? (numPacked * 100) / numItems : 0
+  const percentage = numItems > 0 ? (numPacked * 100) / numItems: 0
 function add() {
     if (inputvalue.trim() !== "") {
       setdata([...data, { text: inputvalue,text2 : select, completed: false }]);
@@ -32,7 +32,7 @@ function add() {
     <>
     <div>
       <h2 className='text-uppercase fs-1 text-center'> 🏝️ Far Away 🧳</h2>
-      <form action="" className='d-flex add-form'>
+      <form action="" className='row row-cols-lg-4 row-cols-1 row-cols-md-2 add-form'>
         <h3>What do you need for your 😍 trip?</h3>
         <select onChange={selectinput} value={select} >
           <option value="1">1</option>
@@ -57,20 +57,20 @@ function add() {
           <option value="20">20</option>
         </select>
         <input type="text" placeholder="item....." aria-label="Username" aria-describedby="addon-wrapping" onChange={handleinput} value={inputvalue}/>
-        <button type="button" onClick={add} className='add'>ADD</button>
+        <button type="button" onClick={add} className='add text-center ps-2'>ADD</button>
       </form>
       <div className="list">
   {show && (
-    <ul className="list-unstyled  text-center">
+    <ul className="list-unstyled row row-cols-1 row-cols-md-3 row-cols-lg-4 justify-content-center text-center">
       {data.map((item, index) => (
-        <li  className=" d-flex align-items-center rounded w-25 ms-2">
-          <input className="form-check-input me-2" type="checkbox" onChange={() => toggleComplete(index)} />
-          <span className="flex-grow-1 text-truncate" style={{ textDecoration: item.completed ? "line-through" : "none",cursor: 'default'}}>
+        <li  className="col  text-center">
+          <input className="form-check-input mb-2 me-2" type="checkbox" onChange={() => toggleComplete(index)} />
+          <span  style={{ textDecoration: item.completed ? "line-through" : "none",cursor: 'default'}}>
                       {item.text2}
-
+                    <span className='pe-2'></span>
                       {item.text}
                     </span>
-          <span className="border-0" style={{ cursor: 'pointer' }} onClick={() => deleteItem(index)}>
+          <span style={{ cursor: 'pointer' }} onClick={() => deleteItem(index)}>
             ❌
           </span>
         </li>
@@ -81,7 +81,7 @@ function add() {
 <div className="complete text-center">
   <h3>{numItems === 0 
               ? "Start adding some items to your packing list 🚀" 
-              : `💼 You have ${numItems} items on your list, and you already packed ${numPacked} (${percentage}%)`
+              : `💼 You have ${numItems} items on your list, and you already packed ${numPacked} (${percentage.toFixed(2)}%)`
             }</h3>
 </div>
     </div>
